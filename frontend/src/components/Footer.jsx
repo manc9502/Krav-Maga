@@ -29,9 +29,9 @@ export default function Footer() {
           <div>
             <div className="overline mb-4">Contact</div>
             <ul className="space-y-3 text-sm text-white/60">
-              <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#FFC107]" /> +91 98640 00000</li>
-              <li className="flex items-center gap-2"><Mail className="w-4 h-4 text-[#FFC107]" /> train@360degreesecure.com</li>
-              <li className="flex items-start gap-2"><MapPin className="w-4 h-4 text-[#FFC107] mt-0.5" /> Guwahati, Assam, India</li>
+              <li className="flex items-center gap-2"><Phone className="w-4 h-4 text-[#FFC107]" /> +91 91812 03963</li>
+              <li className="flex items-center gap-2"><Mail className="w-4 h-4 text-[#FFC107]" /> kravmaga.assam@gmail.com</li>
+              <li className="flex items-start gap-2"><MapPin className="w-4 h-4 text-[#FFC107] mt-0.5" /> Jeoti Morol Sangha, Chiring Chapari, Dibrugarh – 786001, Assam</li>
             </ul>
           </div>
 
@@ -51,7 +51,6 @@ export default function Footer() {
 
         <div className="mt-14 pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-xs text-white/40 uppercase tracking-wider">
           <span>© {new Date().getFullYear()} Krav Maga Assam · A unit of 360 Degree Secure. All rights reserved.</span>
-          <Link to="/admin/login" className="hover:text-[#FFC107]" data-testid="admin-footer-link">Admin</Link>
         </div>
       </div>
     </footer>

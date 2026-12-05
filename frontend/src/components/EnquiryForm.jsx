@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import { Send } from "lucide-react";
-import api, { formatApiErrorDetail } from "../lib/api";
 
 const TYPE_OPTIONS = [
   { value: "free_trial", label: "Free Trial Class" },
@@ -9,6 +8,12 @@ const TYPE_OPTIONS = [
   { value: "institutional", label: "Institutional / Law Enforcement" },
   { value: "general", label: "General Enquiry" },
 ];
+
+// Leads are delivered by email via Web3Forms (https://web3forms.com) — no backend.
+// Get a free access key (just enter your email, no account needed) and set it as
+// REACT_APP_WEB3FORMS_KEY in frontend/.env, then restart the dev server.
+const WEB3FORMS_KEY = process.env.REACT_APP_WEB3FORMS_KEY;
+const CONTACT_EMAIL = "kravmaga.assam@gmail.com";
 
 export default function EnquiryForm({ type = "general", sourcePage = "", heading = "Send an Enquiry", subheading, lockType = false, testid = "enquiry" }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", type, subject: "", message: "" });
@@ -18,13 +23,37 @@ export default function EnquiryForm({ type = "general", sourcePage = "", heading
 
   const submit = async (e) => {
     e.preventDefault();
+    if (!WEB3FORMS_KEY) {
+      toast.error(`Form not configured yet. Please email us at ${CONTACT_EMAIL}.`);
+      return;
+    }
     setLoading(true);
     try {
-      await api.post("/enquiries", { ...form, source_page: sourcePage || window.location.pathname });
-      toast.success("Enquiry received. Our team will reach out shortly.");
-      setForm({ name: "", email: "", phone: "", type, subject: "", message: "" });
+      const typeLabel = TYPE_OPTIONS.find((o) => o.value === form.type)?.label || form.type;
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          from_name: "360 Degree Secure — Website",
+          subject: form.subject || `New ${typeLabel} enquiry`,
+          name: form.name,
+          email: form.email,
+          phone: form.phone,
+          enquiry_type: typeLabel,
+          message: form.message,
+          source_page: sourcePage || window.location.pathname,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        toast.success("Enquiry received. Our team will reach out shortly.");
+        setForm({ name: "", email: "", phone: "", type, subject: "", message: "" });
+      } else {
+        toast.error(data.message || "Submission failed. Please try again.");
+      }
     } catch (err) {
-      toast.error(formatApiErrorDetail(err.response?.data?.detail) || "Submission failed");
+      toast.error(`Network error. Please try again or email ${CONTACT_EMAIL}.`);
     } finally {
       setLoading(false);
     }

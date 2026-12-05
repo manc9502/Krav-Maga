@@ -11,13 +11,14 @@ export default function Navbar() {
   useEffect(() => { setOpen(false); }, [loc.pathname]);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b ${scrolled ? "bg-[#0A0A0A]/95 backdrop-blur border-white/10" : "bg-transparent border-transparent"}`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b ${scrolled || open ? "bg-[#0A0A0A]/95 border-white/10" : "bg-transparent border-transparent"}`}
       data-testid="navbar"
     >
       <div className="max-w-[1400px] mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-20">
@@ -53,7 +54,7 @@ export default function Navbar() {
       </div>
 
       {open && (
-        <div className="lg:hidden bg-[#0A0A0A] border-t border-white/10 px-5 py-6" data-testid="mobile-menu">
+        <div className="lg:hidden bg-[#0A0A0A] border-t border-white/10 px-5 py-6 max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain" data-lenis-prevent data-testid="mobile-menu">
           <div className="flex flex-col gap-1">
             {NAV.map((n) => (
               <NavLink

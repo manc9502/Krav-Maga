@@ -1,13 +1,18 @@
 import { useState } from "react";
-import { Briefcase, Plane, ShieldAlert, Swords, Users, Zap } from "lucide-react";
+import { Link, useSearchParams } from "react-router-dom";
+import { ArrowRight, Briefcase, Plane, ShieldAlert, Swords, Users, Zap } from "lucide-react";
 import { PageHero } from "../components/Shared";
 import { Reveal } from "../components/Reveal";
 import EnquiryForm from "../components/EnquiryForm";
-import { IMAGES } from "../lib/data";
+import { IMAGES, CATEGORY_LABELS } from "../lib/data";
+
+// Populate to list scheduled workshops (no backend required).
+// Shape: { id, title, category, date: "YYYY-MM-DD", location, description }
+const UPCOMING_WORKSHOPS = [];
 
 const CORPORATE = [
   { icon: Briefcase, t: "Workplace Safety", d: "Threat awareness, incident response and de-escalation training for your teams and premises." },
-  { icon: Plane, t: "Travel Safety", d: "Protection protocols for employees travelling to unfamiliar or high-risk destinations." },
+  { icon: Plane, t: "Travel Safety", d: "Protection protocols for employees travelling to unfamiliar destinations." },
   { icon: ShieldAlert, t: "Everyday Safety", d: "Practical personal-safety habits every professional should carry into daily life." },
 ];
 
@@ -16,6 +21,46 @@ const COMBAT = [
   { icon: Users, t: "Women's Safety Intensive", d: "Focused, empowering training addressing the most common real-world threats." },
   { icon: Zap, t: "Stress & Scenario Drills", d: "Adrenaline-based training so your response holds up when it matters most." },
 ];
+
+const CORPORATE_TOPICS = [
+  "Personal Safety Awareness",
+  "Situational Awareness & Risk Recognition",
+  "Executive Personal Safety",
+  "Business Travel Safety",
+  "Workplace Violence Awareness",
+  "Conflict De-escalation Principles",
+  "Women's Personal Safety",
+  "Home-to-Office & Daily Commute Safety",
+];
+
+const COMBAT_TOPICS = [
+  "Krav Maga Fundamentals",
+  "Practical Combat Skills",
+  "Real-World Self-Defence",
+  "Women's Self-Protection",
+  "Ground Survival",
+  "Defence Against Common Attacks",
+  "Multiple Attacker Awareness",
+  "Sharp & Blunt Weapon Awareness",
+  "Hand Gun Threats & Awareness",
+  "Situational Awareness & Threat Recognition",
+  "Scenario-Based Training",
+];
+
+function TopicList({ title, topics }) {
+  return (
+    <div className="mt-10 bg-[#101010] border border-white/10 p-6 md:p-8">
+      <div className="overline mb-5">{title}</div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3">
+        {topics.map((t) => (
+          <div key={t} className="flex items-start gap-3 text-white/75 text-sm">
+            <span className="w-1.5 h-1.5 bg-[#FFC107] mt-1.5 shrink-0" /> {t}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function CardGrid({ items, testid }) {
   return (
@@ -34,7 +79,8 @@ function CardGrid({ items, testid }) {
 }
 
 export default function Workshops() {
-  const [tab, setTab] = useState("corporate");
+  const [params] = useSearchParams();
+  const [tab, setTab] = useState(params.get("tab") === "combat" ? "combat" : "corporate");
   return (
     <div data-testid="workshops-page">
       <PageHero overline="Programs" title="Workshops" subtitle="Focused, high-impact training for organisations and individuals — delivered on-site or at our dojo." image={IMAGES.law2} />
@@ -55,24 +101,50 @@ export default function Workshops() {
 
         {tab === "corporate" ? (
           <div>
-            <p className="text-white/60 max-w-2xl mb-10">Equip your workforce with the awareness and skills to stay safe at work, on the road, and everywhere in between.</p>
+            <p className="text-white/60 max-w-3xl mb-10">Our Corporate Workshops are designed as executive awareness programmes — not physical self-defence sessions. The experience is delivered through professional presentations, real-world case studies, behavioural analysis, interactive discussions and scenario-based learning. Prepare your mind. Strengthen your skills. Build your confidence.</p>
             <CardGrid items={CORPORATE} testid="corporate-cards" />
+            <TopicList title="Workshop Topics — customizable to your organization" topics={CORPORATE_TOPICS} />
           </div>
         ) : (
           <div>
-            <p className="text-white/60 max-w-2xl mb-10">Practical, pressure-tested self-defence for individuals and groups — built around the threats people actually face.</p>
+            <p className="text-white/60 max-w-3xl mb-10">Intensive, topic-focused sessions for individuals, groups and organizations — combining professional instruction, practical demonstrations and hands-on training in skills that are simple, effective and immediately applicable.</p>
             <CardGrid items={COMBAT} testid="combat-cards" />
+            <TopicList title="Workshop Topics — tailored by audience, duration & objectives" topics={COMBAT_TOPICS} />
           </div>
         )}
       </section>
 
-      <section className="py-16 md:py-24 bg-[#101010] border-y border-white/10">
+      <section className="py-16 md:py-24 bg-[#101010] border-y border-white/10" data-testid="upcoming-workshops">
+        <div className="max-w-[1400px] mx-auto px-5 md:px-8">
+          <div className="overline mb-3">On the Calendar</div>
+          <h2 className="font-display text-5xl lg:text-6xl leading-[0.95] mb-12">Upcoming Workshops</h2>
+          <div className="grid md:grid-cols-3 gap-4">
+            {UPCOMING_WORKSHOPS.map((w, i) => (
+              <Reveal key={w.id} delay={i * 0.1}>
+                <div className="group bg-[#0A0A0A] border border-white/10 p-6 h-full flex flex-col hover:border-[#FFC107]/40 transition-colors crosshair" data-testid="workshop-card">
+                  <div className="flex justify-between items-start mb-4">
+                    <span className="overline">{CATEGORY_LABELS[w.category] || w.category}</span>
+                    <span className="text-[#FFC107] font-display text-2xl">{new Date(w.date).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}</span>
+                  </div>
+                  <h3 className="font-display text-3xl leading-none mb-3">{w.title}</h3>
+                  <p className="text-white/55 text-sm flex-1">{w.description}</p>
+                  <div className="text-white/40 text-xs uppercase tracking-wider mt-5">{w.location}</div>
+                  <Link to="/contact" className="text-[#FFC107] text-sm font-semibold uppercase tracking-wider mt-4 flex items-center gap-1 group-hover:gap-2 transition-all">Enquire <ArrowRight className="w-4 h-4" /></Link>
+                </div>
+              </Reveal>
+            ))}
+            {UPCOMING_WORKSHOPS.length === 0 && <p className="text-white/40">No workshops scheduled yet — check back soon.</p>}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-24 border-b border-white/10">
         <div className="max-w-[1400px] mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-12 items-start">
           <Reveal>
             <div className="overline mb-3">Request a Program</div>
             <h2 className="font-display text-5xl lg:text-6xl leading-[0.92]">Bring 360° Secure to Your Team</h2>
             <p className="text-white/60 mt-5">Tell us about your organisation and goals. We'll design a workshop tailored to your people and risk profile.</p>
-            <img src={IMAGES.martialDark} alt="Workshop" className="w-full h-64 object-cover img-grade border border-white/10 mt-8" />
+            <img src={IMAGES.martialDark} alt="Workshop" loading="lazy" decoding="async" className="w-full h-64 object-cover img-grade border border-white/10 mt-8" />
           </Reveal>
           <Reveal delay={0.12}>
             <EnquiryForm type="corporate" lockType heading="Request Workshop" subheading="Corporate & group workshop enquiry" testid="workshop-enquiry" sourcePage="workshops" />

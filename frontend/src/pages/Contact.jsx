@@ -5,16 +5,16 @@ import EnquiryForm from "../components/EnquiryForm";
 import { IMAGES } from "../lib/data";
 
 const DETAILS = [
-  { icon: Phone, label: "Call", value: "+91 98640 00000" },
-  { icon: Mail, label: "Email", value: "train@360degreesecure.com" },
-  { icon: MapPin, label: "Location", value: "Guwahati, Assam, India" },
+  { icon: Phone, label: "Call", value: "+91 91812 03963" },
+  { icon: Mail, label: "Email", value: "kravmaga.assam@gmail.com" },
+  { icon: MapPin, label: "Location", value: "Jeoti Morol Sangha, Chiring Chapari, Dibrugarh – 786001, Assam" },
   { icon: Clock, label: "Hours", value: "Mon–Sat · 06:00 AM – 08:00 PM" },
 ];
 
 export default function Contact() {
   return (
     <div data-testid="contact-page">
-      <PageHero overline="Get in Touch" title="Contact Us" subtitle="Questions, enquiries, or ready to train? We're here." image={IMAGES.g6} height="h-[55vh]" />
+      <PageHero overline="Get in Touch" title="Contact Us" subtitle="Questions, enquiries, or ready to train? We're here." image={IMAGES.g6} height="h-[55svh]" />
 
       <section className="py-20 md:py-28 max-w-[1400px] mx-auto px-5 md:px-8 grid lg:grid-cols-5 gap-12">
         <Reveal className="lg:col-span-2">

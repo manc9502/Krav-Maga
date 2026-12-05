@@ -5,18 +5,29 @@ import EnquiryForm from "../components/EnquiryForm";
 import { IMAGES } from "../lib/data";
 
 const LEARN = [
-  "Instinctive strikes, blocks and counters",
-  "Escapes from grabs, chokes and holds",
-  "Defence against armed & multiple attackers",
-  "Situational awareness & threat recognition",
-  "Ground defence and getting back to your feet",
-  "Controlled aggression under stress",
+  "Krav Maga Techniques",
+  "Principles of Combat",
+  "Practical Self-Defence Techniques",
+  "Striking Fundamentals",
+  "Defences Against Common Grabs & Holds",
+  "Choke & Bear Hug Defences",
+  "Ground Survival Fundamentals",
+  "Defence Against Knife & Stick Attacks",
+  "Responding to Gun Threats",
+  "Multiple Attacker Awareness",
+  "Situational Awareness & Threat Recognition",
+  "Personal Safety Awareness",
+  "Scenario-Based Training",
+  "Stress Management Under Pressure",
+  "Functional Fitness & Conditioning",
 ];
 
+const WHO = ["Men", "Women", "Teenagers", "College Students", "Working Professionals", "Business Owners", "Fitness Enthusiasts", "First-time learners"];
+
+// Exact timings not finalised yet (tentative: 6:45–7:45 AM, 8:00–9:00 AM, 5:30–6:30 PM, 6:45–7:45 PM).
 const BATCHES = [
-  { name: "Morning Batch", time: "06:30 – 08:00 AM", days: "Mon · Wed · Fri" },
-  { name: "Evening Batch", time: "06:00 – 07:30 PM", days: "Tue · Thu · Sat" },
-  { name: "Weekend Intensive", time: "09:00 – 11:00 AM", days: "Sat · Sun" },
+  { name: "Morning Batches", time: "2 batches", days: "Timings announced soon" },
+  { name: "Evening Batches", time: "2 batches", days: "Timings announced soon" },
 ];
 
 export default function KravMaga() {
@@ -28,13 +39,19 @@ export default function KravMaga() {
         <Reveal>
           <img src="/kma-light.png" alt="Krav Maga Assam" className="h-28 w-auto object-contain mb-8" data-testid="kma-logo" />
           <div className="overline mb-3">What It Is</div>
+          <p className="text-[#FFC107] font-semibold uppercase tracking-wider text-sm mb-4">Krav (combat) + Maga (contact) — literally, Contact Combat.</p>
           <h2 className="font-display text-4xl lg:text-5xl leading-[0.95] mb-5">No rules. No rituals. Just what works.</h2>
-          <p className="text-white/60 leading-relaxed mb-4">Krav Maga is a combat system built on instinct, aggression and efficiency. There are no belts to chase and no forms to memorize — only techniques designed to neutralize threats and get you home safe.</p>
-          <p className="text-white/60 leading-relaxed">At our dojo you'll train under pressure, in realistic scenarios, at a pace that meets you where you are.</p>
+          <p className="text-white/60 leading-relaxed mb-4">Krav Maga is a practical self-defence and combat system developed in Israel, built around natural body movements, instinctive reactions and practical techniques. It emphasises simplicity, efficiency and adaptability — training you to deal with punches, kicks, grabs, chokes, weapon threats and multiple attackers.</p>
+          <p className="text-white/60 leading-relaxed">Unlike systems focused on sport or tradition, Krav Maga emphasises real-world application, situational awareness, quick decision-making and the ability to respond under pressure. At our dojo you'll train in realistic, progressive scenarios at a pace that meets you where you are.</p>
 
           <div className="mt-10">
             <div className="overline mb-4 flex items-center gap-2"><Users className="w-4 h-4" /> Who Can Join</div>
-            <p className="text-white/60">Men, women, teens and students — no prior experience required. Every session is scaled to your fitness and comfort level.</p>
+            <p className="text-white/60 mb-4">Training is adapted to all fitness levels — no prior experience required. Our classes are open to:</p>
+            <div className="flex flex-wrap gap-2">
+              {WHO.map((w) => (
+                <span key={w} className="border border-white/15 px-3 py-1.5 text-sm text-white/75">{w}</span>
+              ))}
+            </div>
           </div>
 
           <div className="mt-10 bg-[#151515] border border-white/10 p-8">
@@ -51,7 +68,7 @@ export default function KravMaga() {
 
         <Reveal delay={0.12}>
           <div className="relative crosshair">
-            <img src={IMAGES.kravTechnique} alt="Krav Maga wrist-lock technique" className="w-full object-cover border border-white/10 aspect-[3/4]" style={{ filter: "grayscale(45%) contrast(1.05) brightness(0.62)" }} data-testid="krav-technique-image" />
+            <img src={IMAGES.kravTechnique} alt="Krav Maga wrist-lock technique" loading="lazy" decoding="async" className="w-full object-cover border border-white/10 aspect-[3/4]" style={{ filter: "grayscale(45%) contrast(1.05) brightness(0.62)" }} data-testid="krav-technique-image" />
             <div className="absolute inset-0 bg-[#0A0A0A]/30" />
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#0A0A0A] to-transparent p-6 pt-16">
               <div className="overline">Live Technique</div>
@@ -64,7 +81,7 @@ export default function KravMaga() {
       <section className="py-16 bg-[#101010] border-y border-white/10" data-testid="batch-timings">
         <div className="max-w-[1400px] mx-auto px-5 md:px-8">
           <div className="overline mb-3 flex items-center gap-2"><Clock className="w-4 h-4" /> Batch Timings</div>
-          <div className="grid md:grid-cols-3 gap-4 mt-6">
+          <div className="grid md:grid-cols-2 gap-4 mt-6 max-w-4xl">
             {BATCHES.map((b, i) => (
               <Reveal key={b.name} delay={i * 0.1}>
                 <div className="bg-[#0A0A0A] border border-white/10 p-6 crosshair">
@@ -75,6 +92,7 @@ export default function KravMaga() {
               </Reveal>
             ))}
           </div>
+          <p className="text-white/50 mt-6">Book a free trial below and we'll share the schedule as soon as it's confirmed.</p>
         </div>
       </section>
 
@@ -83,7 +101,7 @@ export default function KravMaga() {
           <div className="overline mb-3">Your First Class Is On Us</div>
           <h2 className="font-display text-5xl lg:text-6xl leading-[0.92]">Claim Your Free Trial Class</h2>
           <p className="text-white/60 mt-5">Book a no-obligation trial session. Come as you are, leave more capable than you arrived.</p>
-          <img src={IMAGES.heroKrav} alt="Krav Maga" className="w-full h-64 object-cover img-grade border border-white/10 mt-8" />
+          <img src={IMAGES.g3} alt="A training class on the dojo mats" loading="lazy" decoding="async" className="w-full h-64 object-cover img-grade border border-white/10 mt-8" />
         </Reveal>
         <Reveal delay={0.12}>
           <EnquiryForm type="free_trial" lockType heading="Book Free Trial" subheading="Krav Maga trial class enquiry" testid="krav-enquiry" sourcePage="krav-maga" />

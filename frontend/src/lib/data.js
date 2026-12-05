@@ -21,6 +21,26 @@ export const IMAGES = {
   kravDojo: "/krav-dojo.jpg",
 };
 
+// Rendered widths: full-bleed heroes 1600, wide tiles / side images 1200, small tiles / thumbnails 800.
+const UNSPLASH_WIDTHS = {
+  heroKrav: 800, grappling: 1200, martialDark: 1600, law1: 1200, law2: 1600, aiming: 1200,
+  g1: 1600, g2: 800, g3: 1200, g4: 800, g5: 800, g6: 1600,
+};
+
+function sizeUnsplash(src, width) {
+  const url = new URL(src);
+  url.searchParams.delete("fm");
+  url.searchParams.set("auto", "format");
+  url.searchParams.set("fit", "crop");
+  url.searchParams.set("w", String(width));
+  url.searchParams.set("q", "75");
+  return url.toString();
+}
+
+for (const [key, width] of Object.entries(UNSPLASH_WIDTHS)) {
+  IMAGES[key] = sizeUnsplash(IMAGES[key], width);
+}
+
 export const NAV = [
   { to: "/", label: "Home" },
   { to: "/about", label: "About" },

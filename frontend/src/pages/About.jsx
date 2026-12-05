@@ -13,17 +13,17 @@ const PILLARS = [
 export default function About() {
   return (
     <div data-testid="about-page">
-      <PageHero overline="Who We Are" title="Safety Is Not a Product. It's a Discipline." subtitle="Krav Maga Assam exists to make real-world safety accessible to everyone — from students to soldiers." image={IMAGES.martialDark} />
+      <PageHero overline="Who We Are" title="Safety Is Not a Product. It's a Discipline." subtitle="Krav Maga Assam is the flagship training brand of 360 Degree Secure — practical, real-world safety training for individuals, organizations and professionals." image={IMAGES.martialDark} />
 
       <section className="py-20 md:py-28 max-w-[1400px] mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-16">
         <Reveal>
           <div className="overline mb-3">Our Mission</div>
-          <h2 className="font-display text-4xl lg:text-5xl leading-[0.95] mb-6">Turning willing minds into capable protectors.</h2>
-          <p className="text-white/60 leading-relaxed mb-4">We train individuals, corporates, and forces to protect themselves and others through practical, tested, no-nonsense methods. Our philosophy is simple: readiness is a choice, and it can be taught.</p>
-          <p className="text-white/60 leading-relaxed">Every program is built on real scenarios, delivered with discipline, and scaled to the person in front of us — whether that's a first-time student or a frontline officer.</p>
+          <h2 className="font-display text-4xl lg:text-5xl leading-[0.95] mb-6">Empowering people to recognize risk and respond with confidence.</h2>
+          <p className="text-white/60 leading-relaxed mb-4">Krav Maga Assam is the flagship training brand of <span className="text-white/90">360 Degree Secure</span> — a professional training organization dedicated to developing awareness, preparedness and practical response skills for individuals, organizations and professionals. Our mission is to empower people with the knowledge, mindset and abilities needed to recognize risks, make informed decisions and respond effectively to real-world situations.</p>
+          <p className="text-white/60 leading-relaxed">We deliver specialized training for Police, Military and Law Enforcement Agencies, Corporate Organizations, Educational Institutions, Security Professionals and the general public. Every programme is practical, realistic and experience-driven — built so participants gain skills they can confidently apply in their personal and professional lives.</p>
         </Reveal>
         <Reveal delay={0.15}>
-          <img src={IMAGES.grappling} alt="Training" className="w-full h-full object-cover img-grade border border-white/10 min-h-[360px]" />
+          <img src={IMAGES.grappling} alt="Training" loading="lazy" decoding="async" className="w-full h-full object-cover img-grade border border-white/10 min-h-[360px]" />
         </Reveal>
       </section>
 
@@ -48,7 +48,7 @@ export default function About() {
       <section className="py-20 md:py-28 max-w-[1400px] mx-auto px-5 md:px-8 text-center">
         <Reveal>
           <div className="overline mb-4 flex justify-center">Training Philosophy</div>
-          <p className="font-display text-3xl md:text-5xl leading-tight max-w-4xl mx-auto">"We do not rise to the level of our expectations. We fall to the level of our training."</p>
+          <p className="font-display text-5xl md:text-8xl leading-none max-w-4xl mx-auto">Train Hard. Fight Easy.</p>
           <Link to="/founder" className="inline-flex btn-ghost mt-10">Meet Founder Anjan Gogoi <ArrowRight className="w-4 h-4" /></Link>
         </Reveal>
       </section>

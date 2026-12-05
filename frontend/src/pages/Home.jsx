@@ -1,45 +1,58 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Marquee from "react-fast-marquee";
 import { ArrowRight, Shield, Swords, Building2, Target, ChevronRight, Quote } from "lucide-react";
 import { MaskLine, Reveal } from "../components/Reveal";
 import { CTABand } from "../components/Shared";
-import { IMAGES, CATEGORY_LABELS } from "../lib/data";
-import api from "../lib/api";
+import { IMAGES } from "../lib/data";
 
+// Deferred for the preliminary site — populate this array to light up the
+// testimonials section (no backend required). Upcoming workshops live on the Workshops page.
+// Testimonial shape: { id, name, role, quote }
+const TESTIMONIALS = [];
+
+const MARQUEE = [
+  "KRAV MAGA ASSAM",
+  "KRAV MAGA = CONTACT COMBAT",
+  "READINESS IS A CHOICE",
+  "BE COMBAT READY",
+  "BE FIGHTING FIT",
+  "STAY FIT, STAY FEARLESS",
+  "PUSH LIMITS, BUILD RESILIENCE",
+];
+
+// img: null renders a plain textured tile until a real photo is supplied.
 const SPECIALIZATIONS = [
   { icon: Swords, title: "Krav Maga", desc: "The world's most practical combat system. Instinctive, brutal, effective.", to: "/krav-maga", img: IMAGES.grappling, span: "md:col-span-2 md:row-span-2" },
-  { icon: Building2, title: "Corporate Safety", desc: "Workplace, travel & executive protection training for teams.", to: "/workshops", img: IMAGES.martialDark, span: "" },
-  { icon: Shield, title: "Self-Defence", desc: "Real-world defence for men, women, teens & students.", to: "/workshops", img: IMAGES.g2, span: "" },
-  { icon: Target, title: "Law Enforcement", desc: "Tactical & UAC training for police, military & security forces.", to: "/law-enforcement", img: IMAGES.law1, span: "md:col-span-2" },
+  { icon: Target, title: "CQC & Executive Protection", desc: "Close Quarter Combat and protective skills for close-range threats.", to: "/law-enforcement", img: IMAGES.heroKrav, span: "" },
+  // TODO: replace with a real photo from a corporate session.
+  { icon: Building2, title: "Corporate Workshops", desc: "Personal safety awareness programmes for teams and organisations.", to: "/workshops", img: null, span: "" },
+  { icon: Shield, title: "Women Self-Defence", desc: "Practical, confidence-building self-defence for women and girls.", to: "/workshops?tab=combat", img: "/gal-women-commando.webp", span: "md:col-span-2" },
 ];
 
 const WHY = [
   { n: "01", t: "Field-Tested Methods", d: "No choreography. Every technique is pressure-tested against real aggression and stress." },
   { n: "02", t: "Founder-Led Training", d: "Learn directly under Anjan Gogoi — certified, experienced, uncompromising." },
-  { n: "03", t: "For Every Body", d: "Programs scaled for civilians, corporates, students and elite forces alike." },
-  { n: "04", t: "Mindset First", d: "We build willing minds. Awareness and decisiveness beat raw strength every time." },
+  { n: "03", t: "For Every Body", d: "Programs scaled for civilians, corporates and students alike." },
+  { n: "04", t: "Mindset First", d: "We build strong, resilient minds. Awareness and decisiveness beat raw strength every time." },
 ];
 
 export default function Home() {
-  const [workshops, setWorkshops] = useState([]);
-  const [testimonials, setTestimonials] = useState([]);
-  const { scrollYProgress } = useScroll();
-  const heroY = useTransform(scrollYProgress, [0, 0.3], [0, 120]);
-  const heroScale = useTransform(scrollYProgress, [0, 0.3], [1, 1.12]);
-
-  useEffect(() => {
-    api.get("/workshops").then((r) => setWorkshops(r.data.slice(0, 3))).catch(() => {});
-    api.get("/testimonials").then((r) => setTestimonials(r.data)).catch(() => {});
-  }, []);
+  const testimonials = TESTIMONIALS;
+  // Scroll-linked transforms run on the main thread and lag behind iOS momentum scrolling.
+  const [parallax] = useState(() => window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches);
+  const { scrollY } = useScroll();
+  const heroY = useTransform(scrollY, [0, 900], [0, 120], { clamp: true });
+  const heroScale = useTransform(scrollY, [0, 900], [1, 1.12], { clamp: true });
 
   return (
     <div data-testid="home-page">
       {/* HERO */}
-      <section className="relative h-screen min-h-[640px] flex items-center overflow-hidden">
+      <section className="relative h-[100svh] min-h-[640px] flex items-center overflow-hidden">
         <motion.img
-          style={{ y: heroY, scale: heroScale }}
+          style={parallax ? { y: heroY, scale: heroScale, willChange: "transform" } : undefined}
+          fetchPriority="high"
           src={IMAGES.founderDemo}
           alt="Krav Maga Assam live training demonstration"
           className="absolute inset-0 w-full h-full object-cover object-center img-grade"
@@ -58,7 +71,7 @@ export default function Home() {
             <MaskLine delay={0.4} className="text-[#FFC107]">Willing Mind</MaskLine>
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.7 }} className="text-white/70 max-w-xl mt-8 text-base md:text-lg">
-            Elite, real-world safety training for individuals, corporates and forces. Built for readiness. Forged for the moment it matters.
+            Elite, real-world personal safety training, Krav Maga &amp; self-defence for individuals and organisations.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.7 }} className="flex flex-wrap gap-4 mt-10">
             <Link to="/krav-maga" className="btn-amber crosshair" data-testid="hero-primary-cta">Claim Your Free Trial <ArrowRight className="w-4 h-4" /></Link>
@@ -70,11 +83,13 @@ export default function Home() {
       {/* MARQUEE */}
       <div className="border-y border-white/10 bg-[#0A0A0A] py-5" data-testid="marquee">
         <Marquee speed={45} gradient={false}>
-          {Array.from({ length: 6 }).map((_, i) => (
-            <span key={i} className="font-display text-3xl md:text-4xl tracking-wide mx-8 text-white/80 flex items-center gap-8">
-              KRAV MAGA ASSAM <span className="text-[#FFC107]">✦</span> READINESS IS A CHOICE <span className="text-[#FFC107]">✦</span>
-            </span>
-          ))}
+          {Array.from({ length: 2 }).flatMap((_, r) =>
+            MARQUEE.map((line) => (
+              <span key={`${r}-${line}`} className="font-display text-3xl md:text-4xl tracking-wide ml-8 text-white/80 flex items-center gap-8">
+                {line} <span className="text-[#FFC107]">✦</span>
+              </span>
+            ))
+          )}
         </Marquee>
       </div>
 
@@ -83,16 +98,20 @@ export default function Home() {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12">
           <div>
             <div className="overline mb-3">What We Train</div>
-            <h2 className="font-display text-5xl lg:text-6xl leading-[0.95] max-w-xl">Four Disciplines. One Standard: Ready.</h2>
+            <h2 className="font-display text-5xl lg:text-6xl leading-[0.95] max-w-xl">Our Expertise</h2>
           </div>
           <Link to="/about" className="text-[#FFC107] font-semibold uppercase tracking-wider text-sm flex items-center gap-2 hover:gap-3 transition-all">Our Philosophy <ArrowRight className="w-4 h-4" /></Link>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-4 auto-rows-[220px]">
+        <div className="grid md:grid-cols-4 gap-4 auto-rows-[minmax(220px,auto)]">
           {SPECIALIZATIONS.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.08} className={s.span}>
               <Link to={s.to} className="group relative block w-full h-full overflow-hidden border border-white/10 crosshair" data-testid={`spec-${s.title.toLowerCase().replace(/\s+/g, "-")}`}>
-                <img src={s.img} alt={s.title} className="absolute inset-0 w-full h-full object-cover img-grade group-hover:scale-105 transition-transform duration-700" />
+                {s.img ? (
+                  <img src={s.img} alt={s.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover img-grade group-hover:scale-105 transition-transform duration-700" />
+                ) : (
+                  <div className="absolute inset-0 bg-[#151515] tac-grid opacity-60" />
+                )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent" />
                 <div className="relative h-full p-6 flex flex-col justify-end">
                   <s.icon className="w-7 h-7 text-[#FFC107] mb-3" strokeWidth={1.8} />
@@ -106,40 +125,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* WORKSHOPS */}
-      <section className="py-20 md:py-28 bg-[#101010] border-y border-white/10" data-testid="home-workshops">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-8">
-          <div className="flex justify-between items-end mb-12">
-            <div>
-              <div className="overline mb-3">On the Calendar</div>
-              <h2 className="font-display text-5xl lg:text-6xl leading-[0.95]">Upcoming Workshops</h2>
-            </div>
-            <Link to="/workshops" className="hidden sm:flex text-[#FFC107] font-semibold uppercase tracking-wider text-sm items-center gap-2 hover:gap-3 transition-all">View All <ArrowRight className="w-4 h-4" /></Link>
-          </div>
-          <div className="grid md:grid-cols-3 gap-4">
-            {workshops.map((w, i) => (
-              <Reveal key={w.id} delay={i * 0.1}>
-                <div className="group bg-[#0A0A0A] border border-white/10 p-6 h-full flex flex-col hover:border-[#FFC107]/40 transition-colors crosshair" data-testid="workshop-card">
-                  <div className="flex justify-between items-start mb-4">
-                    <span className="overline">{CATEGORY_LABELS[w.category] || w.category}</span>
-                    <span className="text-[#FFC107] font-display text-2xl">{new Date(w.date).toLocaleDateString("en-GB", { day: "2-digit", month: "short" })}</span>
-                  </div>
-                  <h3 className="font-display text-3xl leading-none mb-3">{w.title}</h3>
-                  <p className="text-white/55 text-sm flex-1">{w.description}</p>
-                  <div className="text-white/40 text-xs uppercase tracking-wider mt-5">{w.location}</div>
-                  <Link to="/contact" className="text-[#FFC107] text-sm font-semibold uppercase tracking-wider mt-4 flex items-center gap-1 group-hover:gap-2 transition-all">Enquire <ArrowRight className="w-4 h-4" /></Link>
-                </div>
-              </Reveal>
-            ))}
-            {workshops.length === 0 && <p className="text-white/40">No workshops scheduled yet — check back soon.</p>}
-          </div>
-        </div>
-      </section>
-
       {/* WHY CHOOSE US - manifesto */}
-      <section className="py-20 md:py-28 max-w-[1400px] mx-auto px-5 md:px-8" data-testid="why-choose-us">
+      <section className="py-20 md:py-28 bg-[#101010] border-y border-white/10" data-testid="why-choose-us">
+        <div className="max-w-[1400px] mx-auto px-5 md:px-8">
         <div className="overline mb-3">Why Choose 360° Secure</div>
-        <h2 className="font-display text-5xl lg:text-7xl leading-[0.92] max-w-3xl mb-14">We don't teach moves. We build readiness.</h2>
+        <h2 className="font-display text-5xl lg:text-7xl leading-[0.92] max-w-4xl mb-14">We develop the strength to stand, the awareness to act and the skills to defend.</h2>
         <div className="grid md:grid-cols-2 gap-x-12">
           {WHY.map((w, i) => (
             <Reveal key={w.n} delay={i * 0.08}>
@@ -153,13 +143,14 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+        </div>
       </section>
 
       {testimonials.length > 0 && (
-        <section className="py-20 md:py-28 bg-[#101010] border-y border-white/10" data-testid="testimonials">
+        <section className="py-20 md:py-28" data-testid="testimonials">
           <div className="max-w-[1400px] mx-auto px-5 md:px-8">
             <div className="overline mb-3">What They Say</div>
-            <h2 className="font-display text-5xl lg:text-6xl leading-[0.95] max-w-2xl mb-14">Trusted by students, corporates & forces.</h2>
+            <h2 className="font-display text-5xl lg:text-6xl leading-[0.95] max-w-2xl mb-14">Trusted by students, corporates & individuals.</h2>
             <div className="grid md:grid-cols-3 gap-4">
               {testimonials.slice(0, 6).map((t, i) => (
                 <Reveal key={t.id} delay={i * 0.08}>

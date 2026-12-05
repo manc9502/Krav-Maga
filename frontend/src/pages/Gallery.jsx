@@ -1,11 +1,9 @@
-import { useEffect, useState } from "react";
 import { Play } from "lucide-react";
 import { PageHero } from "../components/Shared";
 import { Reveal } from "../components/Reveal";
 import { IMAGES } from "../lib/data";
-import api from "../lib/api";
 
-const FALLBACK = [
+const GALLERY = [
   { url: IMAGES.founderDemo, title: "Live Demonstration", media_type: "image", category: "Demo", span: "md:col-span-2 md:row-span-2" },
   { url: IMAGES.train3, title: "Knife Defense Drill", media_type: "image", category: "Combat", span: "" },
   { url: IMAGES.train4, title: "Briefing the Squad", media_type: "image", category: "Founder", span: "" },
@@ -17,24 +15,18 @@ const FALLBACK = [
 ];
 
 export default function Gallery() {
-  const [items, setItems] = useState([]);
-  useEffect(() => {
-    api.get("/gallery").then((r) => {
-      const data = r.data || [];
-      setItems(data.length ? data.map((d, i) => ({ ...d, span: FALLBACK[i % FALLBACK.length].span })) : FALLBACK);
-    }).catch(() => setItems(FALLBACK));
-  }, []);
+  const items = GALLERY;
 
   return (
     <div data-testid="gallery-page">
-      <PageHero overline="In the Field" title="Gallery" subtitle="Moments from the mat, the dojo and the field. This is what readiness looks like." image={IMAGES.g1} height="h-[55vh]" />
+      <PageHero overline="In the Field" title="Gallery" subtitle="Moments from the mat, the dojo and the field. This is what readiness looks like." image={IMAGES.g1} height="h-[55svh]" />
 
       <section className="py-16 md:py-24 max-w-[1400px] mx-auto px-5 md:px-8">
         <div className="grid md:grid-cols-4 gap-3 auto-rows-[220px]" data-testid="gallery-grid">
           {items.map((it, i) => (
             <Reveal key={it.id || i} delay={(i % 4) * 0.06} className={it.span || ""}>
               <div className="group relative w-full h-full overflow-hidden border border-white/10 crosshair" data-testid="gallery-item">
-                <img src={it.url} alt={it.title} className="absolute inset-0 w-full h-full object-cover img-grade group-hover:scale-105 transition-transform duration-700" />
+                <img src={it.url} alt={it.title} loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover img-grade group-hover:scale-105 transition-transform duration-700" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A]/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                 {it.media_type === "video" && (
                   <div className="absolute inset-0 flex items-center justify-center">
