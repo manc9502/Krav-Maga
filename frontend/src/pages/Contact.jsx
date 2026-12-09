@@ -14,7 +14,7 @@ const DETAILS = [
 export default function Contact() {
   return (
     <div data-testid="contact-page">
-      <PageHero overline="Get in Touch" title="Contact Us" subtitle="Questions, enquiries, or ready to train? We're here." image={IMAGES.g6} height="h-[55svh]" />
+      <PageHero overline="Get in Touch" title="Contact Us" subtitle="Questions, enquiries, or ready to train? We're here." image={IMAGES.g6} height="h-[55svh]" brighten={1.15} />
 
       <section className="py-20 md:py-28 max-w-[1400px] mx-auto px-5 md:px-8 grid lg:grid-cols-5 gap-12">
         <Reveal className="lg:col-span-2">

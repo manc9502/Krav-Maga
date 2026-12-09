@@ -33,7 +33,7 @@ const BATCHES = [
 export default function KravMaga() {
   return (
     <div data-testid="krav-maga-page">
-      <PageHero overline="The Dojo" title="Krav Maga" subtitle="The world's most practical combat system — developed for real violence, taught for real people." image={IMAGES.kravDojo} />
+      <PageHero overline="The Dojo" title="Krav Maga" subtitle="The world's most practical combat system — developed for real violence, taught for real people." image={IMAGES.kravDojo} brighten={1.2} />
 
       <section className="py-20 md:py-28 max-w-[1400px] mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-16 items-start">
         <Reveal>
@@ -68,8 +68,8 @@ export default function KravMaga() {
 
         <Reveal delay={0.12}>
           <div className="relative crosshair">
-            <img src={IMAGES.kravTechnique} alt="Krav Maga wrist-lock technique" loading="lazy" decoding="async" className="w-full object-cover border border-white/10 aspect-[3/4]" style={{ filter: "grayscale(45%) contrast(1.05) brightness(0.62)" }} data-testid="krav-technique-image" />
-            <div className="absolute inset-0 bg-[#0A0A0A]/30" />
+            <img src={IMAGES.kravTechnique} alt="Krav Maga wrist-lock technique" loading="lazy" decoding="async" className="w-full object-cover border border-white/10 aspect-[3/4] photo-bg" data-testid="krav-technique-image" />
+            <div className="absolute inset-0 bg-[#0A0A0A]/10" />
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#0A0A0A] to-transparent p-6 pt-16">
               <div className="overline">Live Technique</div>
               <div className="font-display text-3xl leading-none">Control. Leverage. Escape.</div>

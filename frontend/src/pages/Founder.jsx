@@ -13,13 +13,13 @@ const CREDS = [
 export default function Founder() {
   return (
     <div data-testid="founder-page">
-      <PageHero overline="Meet the Founder" title="Anjan Gogoi" subtitle="Instructor. Practitioner. Builder of strong minds." image={IMAGES.martialDark} />
+      <PageHero overline="Meet the Founder" title="Anjan Gogoi" subtitle="Instructor. Practitioner. Builder of strong minds." image={IMAGES.bannerFounder} position="70% 30%" />
 
       <section className="py-20 md:py-28 max-w-[1400px] mx-auto px-5 md:px-8 grid lg:grid-cols-5 gap-12">
         <Reveal className="lg:col-span-2">
           <div className="relative">
             <img src={IMAGES.train4} alt="Anjan Gogoi briefing recruits at a training session" loading="lazy" decoding="async" className="w-full object-cover object-center img-grade border border-white/10 aspect-[4/5]" />
-            <div className="absolute -bottom-4 -right-4 bg-[#FFC107] text-black px-5 py-3 font-display text-2xl">FOUNDER</div>
+            <div className="absolute -bottom-4 -right-2 md:-right-4 bg-[#FFC107] text-black px-5 py-3 font-display text-2xl">FOUNDER</div>
           </div>
         </Reveal>
         <Reveal delay={0.12} className="lg:col-span-3">

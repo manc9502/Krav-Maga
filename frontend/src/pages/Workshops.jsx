@@ -144,7 +144,16 @@ export default function Workshops() {
             <div className="overline mb-3">Request a Program</div>
             <h2 className="font-display text-5xl lg:text-6xl leading-[0.92]">Bring 360° Secure to Your Team</h2>
             <p className="text-white/60 mt-5">Tell us about your organisation and goals. We'll design a workshop tailored to your people and risk profile.</p>
-            <img src={IMAGES.martialDark} alt="Workshop" loading="lazy" decoding="async" className="w-full h-64 object-cover img-grade border border-white/10 mt-8" />
+            {/* Follows the selected workshop type above. */}
+            <img
+              key={tab}
+              src={tab === "corporate" ? IMAGES.workshopCorporate : IMAGES.workshopCombat}
+              alt={tab === "corporate" ? "Corporate safety awareness workshop" : "Anjan Gogoi demonstrating a choke defence at a self-defence workshop"}
+              loading="lazy"
+              decoding="async"
+              className={`w-full h-64 object-cover img-grade border border-white/10 mt-8 ${tab === "corporate" ? "object-center" : "object-[center_35%]"}`}
+              data-testid="workshop-type-image"
+            />
           </Reveal>
           <Reveal delay={0.12}>
             <EnquiryForm type="corporate" lockType heading="Request Workshop" subheading="Corporate & group workshop enquiry" testid="workshop-enquiry" sourcePage="workshops" />

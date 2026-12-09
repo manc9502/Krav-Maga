@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import { Reveal } from "./Reveal";
 
-export function PageHero({ overline, title, subtitle, image, height = "h-[70svh]" }) {
+// `brighten` lifts photos that are dark to begin with, so every banner ends up at a similar visibility.
+export function PageHero({ overline, title, subtitle, image, height = "h-[70svh]", brighten = 1, position = "center" }) {
   return (
     <section className={`relative ${height} min-h-[420px] flex items-end overflow-hidden`} data-testid="page-hero">
-      <img src={image} alt={title} decoding="async" className="absolute inset-0 w-full h-full object-cover img-grade" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/70 to-[#0A0A0A]/30" />
+      <img src={image} alt={title} decoding="async" className="absolute inset-0 w-full h-full object-cover photo-bg" style={{ objectPosition: position, ...(brighten !== 1 ? { filter: `grayscale(15%) contrast(1.05) brightness(${0.95 * brighten})` } : {}) }} />
+      <div className="absolute inset-0 scrim-banner" />
       <div className="absolute inset-0 tac-grid opacity-[0.15]" />
       <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 pb-14 w-full">
         {overline && <div className="overline mb-4">{overline}</div>}

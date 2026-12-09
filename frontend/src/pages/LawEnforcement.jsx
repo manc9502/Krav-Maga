@@ -54,8 +54,8 @@ export default function LawEnforcement() {
       </section>
 
       <section className="relative py-20 md:py-24 overflow-hidden border-y border-white/10" data-testid="trained-personnel">
-        <img src={IMAGES.train1} alt="Tactical training session" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover img-grade opacity-25" />
-        <div className="absolute inset-0 bg-[#0A0A0A]/80" />
+        <img src={IMAGES.train1} alt="Tactical training session" loading="lazy" decoding="async" className="absolute inset-0 w-full h-full object-cover photo-bg" />
+        <div className="absolute inset-0 scrim-band" />
         <div className="relative max-w-[1400px] mx-auto px-5 md:px-8">
           <div className="overline mb-3">Professional Training Experience</div>
           <h2 className="font-display text-4xl lg:text-5xl leading-[0.95] max-w-3xl mb-10">Trusted to train personnel from India's forces.</h2>

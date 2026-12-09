@@ -49,23 +49,23 @@ export default function Home() {
   return (
     <div data-testid="home-page">
       {/* HERO */}
-      <section className="relative h-[100svh] min-h-[640px] flex items-center overflow-hidden">
+      {/* Content is centred in the space below the fixed navbar, and the section grows instead of pushing content under it. */}
+      <section className="relative min-h-[100svh] pt-28 md:pt-32 pb-16 flex items-center overflow-hidden">
         <motion.img
           style={parallax ? { y: heroY, scale: heroScale, willChange: "transform" } : undefined}
           fetchPriority="high"
           src={IMAGES.founderDemo}
           alt="Krav Maga Assam live training demonstration"
-          className="absolute inset-0 w-full h-full object-cover object-center img-grade"
+          className="absolute inset-0 w-full h-full object-cover object-center photo-bg"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-[#0A0A0A]/40" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/30 to-[#0A0A0A]/50" />
+        <div className="absolute inset-0 scrim-hero" />
         <div className="absolute inset-0 tac-grid opacity-[0.12]" />
 
         <div className="relative max-w-[1400px] mx-auto px-5 md:px-8 w-full">
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="overline mb-6">
-            Safety · Self-Defense · Krav Maga · Tactical
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="overline mb-6 [text-wrap:balance]">
+            {"Safety\u00a0· Self-Defense\u00a0· Krav\u00a0Maga\u00a0· Tactical"}
           </motion.div>
-          <h1 className="font-display text-[15vw] sm:text-8xl lg:text-[9rem] leading-[0.86] max-w-5xl">
+          <h1 className="font-display text-[15vw] sm:text-8xl lg:text-[9rem] lg:[@media(max-height:820px)]:text-[7rem] leading-[0.86] max-w-5xl">
             <MaskLine delay={0.1}>Nothing is</MaskLine>
             <MaskLine delay={0.25}>Impossible to a</MaskLine>
             <MaskLine delay={0.4} className="text-[#FFC107]">Willing Mind</MaskLine>
@@ -74,8 +74,8 @@ export default function Home() {
             Elite, real-world personal safety training, Krav Maga &amp; self-defence for individuals and organisations.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85, duration: 0.7 }} className="flex flex-wrap gap-4 mt-10">
-            <Link to="/krav-maga" className="btn-amber crosshair" data-testid="hero-primary-cta">Claim Your Free Trial <ArrowRight className="w-4 h-4" /></Link>
-            <Link to="/workshops" className="btn-ghost" data-testid="hero-secondary-cta">Explore Workshops</Link>
+            <Link to="/krav-maga" className="btn-amber crosshair w-full sm:w-auto justify-center" data-testid="hero-primary-cta">Claim Your Free Trial <ArrowRight className="w-4 h-4" /></Link>
+            <Link to="/workshops" className="btn-ghost w-full sm:w-auto justify-center" data-testid="hero-secondary-cta">Explore Workshops</Link>
           </motion.div>
         </div>
       </section>

@@ -13,7 +13,7 @@ const PILLARS = [
 export default function About() {
   return (
     <div data-testid="about-page">
-      <PageHero overline="Who We Are" title="Safety Is Not a Product. It's a Discipline." subtitle="Krav Maga Assam is the flagship training brand of 360 Degree Secure — practical, real-world safety training for individuals, organizations and professionals." image={IMAGES.martialDark} />
+      <PageHero overline="Who We Are" title="Safety Is Not a Product. It's a Discipline." subtitle="Krav Maga Assam is the flagship training brand of 360 Degree Secure — practical, real-world safety training for individuals, organizations and professionals." image={IMAGES.bannerAbout} position="center 45%" />
 
       <section className="py-20 md:py-28 max-w-[1400px] mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-16">
         <Reveal>
