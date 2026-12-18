@@ -7,7 +7,7 @@ import { IMAGES } from "../lib/data";
 const PHOTOS = [
   { src: IMAGES.train3, alt: "Knife defence drill with uniformed personnel" },
   { src: IMAGES.train2, alt: "Ground control drill on the training mats" },
-  { src: "/gal-pistol-solo.jpg", alt: "Handgun threat drill with a squad of trainees" },
+  { src: "/gallery/le-2.jpg", alt: "Trainees with their course certificates alongside their instructors" },
   { src: "/gal-pistol-squad.jpg", alt: "Trainee aiming during a handgun drill" },
 ];
 

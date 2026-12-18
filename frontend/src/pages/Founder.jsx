@@ -13,13 +13,18 @@ const CREDS = [
 export default function Founder() {
   return (
     <div data-testid="founder-page">
-      <PageHero overline="Meet the Founder" title="Anjan Gogoi" subtitle="Instructor. Practitioner. Builder of strong minds." image={IMAGES.bannerFounder} position="70% 30%" />
+      <PageHero overline="Meet the Founder" title="Anjan Gogoi" subtitle="Instructor and Practitioner - Krav Maga" image={IMAGES.bannerFounder} position="70% 30%" />
 
       <section className="py-20 md:py-28 max-w-[1400px] mx-auto px-5 md:px-8 grid lg:grid-cols-5 gap-12">
+        {/* On desktop the photo stretches to the text column's height, so its bottom lines up with the "Train With Anjan" button. */}
         <Reveal className="lg:col-span-2">
-          <div className="relative">
-            <img src={IMAGES.train4} alt="Anjan Gogoi briefing recruits at a training session" loading="lazy" decoding="async" className="w-full object-cover object-center img-grade border border-white/10 aspect-[4/5]" />
-            <div className="absolute -bottom-4 -right-2 md:-right-4 bg-[#FFC107] text-black px-5 py-3 font-display text-2xl">FOUNDER</div>
+          <div className="relative lg:h-full">
+            <img src={IMAGES.train4} alt="Anjan Gogoi briefing recruits at a training session" loading="lazy" decoding="async" className="w-full object-cover object-center img-grade border border-white/10 aspect-[4/5] lg:aspect-auto lg:h-full" />
+            {/* Name label sits inside the photo, away from the "Train With Anjan" button. */}
+            <div className="absolute bottom-0 left-0 bg-[#FFC107] text-black px-4 py-2 md:px-5 md:py-3 flex items-baseline gap-2" data-testid="founder-tag">
+              <span className="font-display text-xl md:text-2xl leading-none">Anjan Gogoi</span>
+              <span className="text-[11px] md:text-xs font-bold uppercase tracking-[0.2em]">· Founder</span>
+            </div>
           </div>
         </Reveal>
         <Reveal delay={0.12} className="lg:col-span-3">
@@ -45,7 +50,7 @@ export default function Founder() {
       <section className="py-20 md:py-24 bg-[#101010] border-y border-white/10" data-testid="personal-note">
         <div className="max-w-[1000px] mx-auto px-5 md:px-8">
           <div className="overline mb-6">A Personal Note</div>
-          <blockquote className="font-display text-2xl md:text-3xl leading-[1.3] text-white/85">
+          <blockquote className="text-lg md:text-xl leading-relaxed text-white/80 border-l-2 border-[#FFC107] pl-6 md:pl-8">
             "Effective personal protection begins with awareness. Recognizing what is happening around you, identifying danger early and knowing when to disengage can prevent a confrontation before it ever begins. But not every situation can be avoided — and when escape is no longer an option, the right self-defence and combat skills make a critical difference.
             <span className="block mt-5">Through Krav Maga Assam, my aim is to make practical and realistic self-defence and combat training accessible to more people. I believe in developing more than physical ability — building mental toughness, discipline, confidence and the ability to remain composed under pressure. Whether through Krav Maga classes, specialised workshops or personal safety programmes, I want people to develop the awareness, mindset and practical skills to face challenging situations with greater confidence and preparedness."</span>
           </blockquote>

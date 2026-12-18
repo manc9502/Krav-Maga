@@ -68,7 +68,7 @@ export default function KravMaga() {
 
         <Reveal delay={0.12}>
           <div className="relative crosshair">
-            <img src={IMAGES.kravTechnique} alt="Krav Maga wrist-lock technique" loading="lazy" decoding="async" className="w-full object-cover border border-white/10 aspect-[3/4] photo-bg" data-testid="krav-technique-image" />
+            <img src={IMAGES.kravTechnique} alt="A Krav Maga student practising a high kick on a pad held by the instructor" loading="lazy" decoding="async" className="w-full object-cover border border-white/10 aspect-[3/4] photo-bg" data-testid="krav-technique-image" />
             <div className="absolute inset-0 bg-[#0A0A0A]/10" />
             <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#0A0A0A] to-transparent p-6 pt-16">
               <div className="overline">Live Technique</div>
@@ -101,7 +101,7 @@ export default function KravMaga() {
           <div className="overline mb-3">Your First Class Is On Us</div>
           <h2 className="font-display text-5xl lg:text-6xl leading-[0.92]">Claim Your Free Trial Class</h2>
           <p className="text-white/60 mt-5">Book a no-obligation trial session. Come as you are, leave more capable than you arrived.</p>
-          <img src={IMAGES.g3} alt="A training class on the dojo mats" loading="lazy" decoding="async" className="w-full h-64 object-cover img-grade border border-white/10 mt-8" />
+          <img src="/trial-class.jpg" alt="A Krav Maga Assam class group in fighting stance at the dojo" loading="lazy" decoding="async" className="w-full h-64 object-cover object-[center_40%] img-grade border border-white/10 mt-8" data-testid="trial-class-image" />
         </Reveal>
         <Reveal delay={0.12}>
           <EnquiryForm type="free_trial" lockType heading="Book Free Trial" subheading="Krav Maga trial class enquiry" testid="krav-enquiry" sourcePage="krav-maga" />

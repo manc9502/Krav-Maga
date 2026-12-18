@@ -22,12 +22,12 @@ const MARQUEE = [
   "PUSH LIMITS, BUILD RESILIENCE",
 ];
 
-// img: null renders a plain textured tile until a real photo is supplied.
+// img: null renders a plain textured tile (none left; kept for future cards without a photo).
 const SPECIALIZATIONS = [
   { icon: Swords, title: "Krav Maga", desc: "The world's most practical combat system. Instinctive, brutal, effective.", to: "/krav-maga", img: IMAGES.grappling, span: "md:col-span-2 md:row-span-2" },
   { icon: Target, title: "CQC & Executive Protection", desc: "Close Quarter Combat and protective skills for close-range threats.", to: "/law-enforcement", img: IMAGES.heroKrav, span: "" },
   // TODO: replace with a real photo from a corporate session.
-  { icon: Building2, title: "Corporate Workshops", desc: "Personal safety awareness programmes for teams and organisations.", to: "/workshops", img: null, span: "" },
+  { icon: Building2, title: "Corporate Workshops", desc: "Personal safety awareness programmes for teams and organisations.", to: "/workshops", img: "/card-corporate.jpg", span: "" },
   { icon: Shield, title: "Women Self-Defence", desc: "Practical, confidence-building self-defence for women and girls.", to: "/workshops?tab=combat", img: "/gal-women-commando.webp", span: "md:col-span-2" },
 ];
 

@@ -83,7 +83,7 @@ export default function Workshops() {
   const [tab, setTab] = useState(params.get("tab") === "combat" ? "combat" : "corporate");
   return (
     <div data-testid="workshops-page">
-      <PageHero overline="Programs" title="Workshops" subtitle="Focused, high-impact training for organisations and individuals — delivered on-site or at our dojo." image={IMAGES.law2} />
+      <PageHero overline="Programs" title="Workshops" subtitle="Focused, high-impact training for organisations and individuals — delivered on-site or at our dojo." image="/banner-workshops.jpg" position="center 60%" />
 
       <section className="py-16 md:py-24 max-w-[1400px] mx-auto px-5 md:px-8">
         <div className="flex gap-0 border-b border-white/10 mb-12">
