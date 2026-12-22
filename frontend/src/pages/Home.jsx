@@ -25,7 +25,7 @@ const MARQUEE = [
 // img: null renders a plain textured tile (none left; kept for future cards without a photo).
 const SPECIALIZATIONS = [
   { icon: Swords, title: "Krav Maga", desc: "The world's most practical combat system. Instinctive, brutal, effective.", to: "/krav-maga", img: IMAGES.grappling, span: "md:col-span-2 md:row-span-2" },
-  { icon: Target, title: "CQC & Executive Protection", desc: "Close Quarter Combat and protective skills for close-range threats.", to: "/law-enforcement", img: IMAGES.heroKrav, span: "" },
+  { icon: Target, title: "CQC & Executive Protection", desc: "Close Quarter Combat and protective skills for close-range threats.", to: "/law-enforcement", img: "/card-cqc.jpg", span: "" },
   // TODO: replace with a real photo from a corporate session.
   { icon: Building2, title: "Corporate Workshops", desc: "Personal safety awareness programmes for teams and organisations.", to: "/workshops", img: "/card-corporate.jpg", span: "" },
   { icon: Shield, title: "Women Self-Defence", desc: "Practical, confidence-building self-defence for women and girls.", to: "/workshops?tab=combat", img: "/gal-women-commando.webp", span: "md:col-span-2" },
@@ -68,7 +68,7 @@ export default function Home() {
           <h1 className="font-display text-[15vw] sm:text-8xl lg:text-[9rem] lg:[@media(max-height:820px)]:text-[7rem] leading-[0.86] max-w-5xl">
             <MaskLine delay={0.1}>Nothing is</MaskLine>
             <MaskLine delay={0.25}>Impossible to a</MaskLine>
-            <MaskLine delay={0.4} className="text-[#FFC107]">Willing Mind</MaskLine>
+            <MaskLine delay={0.4} className="detail-text">Willing Mind</MaskLine>
           </h1>
           <motion.p initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.7, duration: 0.7 }} className="text-white/70 max-w-xl mt-8 text-base md:text-lg">
             Elite, real-world personal safety training, Krav Maga &amp; self-defence for individuals and organisations.
@@ -86,7 +86,7 @@ export default function Home() {
           {Array.from({ length: 2 }).flatMap((_, r) =>
             MARQUEE.map((line) => (
               <span key={`${r}-${line}`} className="font-display text-3xl md:text-4xl tracking-wide ml-8 text-white/80 flex items-center gap-8">
-                {line} <span className="text-[#FFC107]">✦</span>
+                {line} <span className="detail-text">✦</span>
               </span>
             ))
           )}
@@ -114,7 +114,7 @@ export default function Home() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent" />
                 <div className="relative h-full p-6 flex flex-col justify-end">
-                  <s.icon className="w-7 h-7 text-[#FFC107] mb-3" strokeWidth={1.8} />
+                  <s.icon className="w-7 h-7 text-[#FFC107] icon-hover mb-3" strokeWidth={1.8} />
                   <h3 className="font-display text-3xl leading-none">{s.title}</h3>
                   <p className="text-white/60 text-sm mt-2 max-w-xs">{s.desc}</p>
                   <span className="text-[#FFC107] text-sm font-semibold uppercase tracking-wider mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Learn more <ChevronRight className="w-4 h-4" /></span>

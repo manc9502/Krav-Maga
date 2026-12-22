@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { toast } from "sonner";
-import { Send } from "lucide-react";
+import { Send, CheckCircle2 } from "lucide-react";
 
+// label: names the enquiry in the email's subject line and body, so whoever reads the
+// inbox can tell the forms apart. thanks: the message the visitor sees after sending.
 const TYPE_OPTIONS = [
-  { value: "free_trial", label: "Free Trial Class" },
-  { value: "corporate", label: "Corporate Workshop" },
-  { value: "institutional", label: "Institutional / Law Enforcement" },
-  { value: "general", label: "General Enquiry" },
+  { value: "free_trial", label: "Free Trial Class", thanks: "Thank you! We'll call you shortly to book your free trial class." },
+  { value: "corporate", label: "Corporate Workshop", thanks: "Thank you! We'll get in touch to plan a workshop for your team." },
+  { value: "combat", label: "Combat & Self-Defence Workshop", thanks: "Thank you! We'll get in touch to plan your self-defence workshop." },
+  { value: "institutional", label: "Institutional / Law Enforcement", thanks: "Thank you! Our team will contact you to discuss your training requirements." },
+  { value: "general", label: "General Enquiry", thanks: "Thank you! We usually respond within one business day." },
 ];
 
 // Leads are delivered by email via Web3Forms (https://web3forms.com) — no backend.
@@ -18,8 +21,17 @@ const CONTACT_EMAIL = "kravmaga.assam@gmail.com";
 export default function EnquiryForm({ type = "general", sourcePage = "", heading = "Send an Enquiry", subheading, lockType = false, testid = "enquiry" }) {
   const [form, setForm] = useState({ name: "", email: "", phone: "", type, subject: "", message: "" });
   const [loading, setLoading] = useState(false);
+  // After a successful submission: the thank-you for the form type that was sent. The button shows
+  // a thank-you until the visitor starts a new enquiry. Kept here because the form resets its type.
+  const [sent, setSent] = useState(null);
 
-  const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
+  // A locked form always reports its own type, even if the page changes it after load (Workshops tabs).
+  const option = TYPE_OPTIONS.find((o) => o.value === (lockType ? type : form.type)) || TYPE_OPTIONS[TYPE_OPTIONS.length - 1];
+
+  const set = (k) => (e) => {
+    setSent(null);
+    setForm((f) => ({ ...f, [k]: e.target.value }));
+  };
 
   const submit = async (e) => {
     e.preventDefault();
@@ -29,25 +41,30 @@ export default function EnquiryForm({ type = "general", sourcePage = "", heading
     }
     setLoading(true);
     try {
-      const typeLabel = TYPE_OPTIONS.find((o) => o.value === form.type)?.label || form.type;
+      // The form name always leads the subject line, so the inbox shows which form was used at a glance.
+      const subject = `[${option.label}] ${form.subject || "New website enquiry"}`;
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
           from_name: "360 Degree Secure — Website",
-          subject: form.subject || `New ${typeLabel} enquiry`,
+          subject,
+          // Fields appear in the email in this order.
+          enquiry_type: option.label,
+          form: `${heading} (${window.location.pathname})`,
           name: form.name,
-          email: form.email,
           phone: form.phone,
-          enquiry_type: typeLabel,
-          message: form.message,
+          email: form.email,
+          visitor_subject: form.subject || "—",
+          message: form.message || "—",
           source_page: sourcePage || window.location.pathname,
         }),
       });
       const data = await res.json();
       if (data.success) {
-        toast.success("Enquiry received. Our team will reach out shortly.");
+        toast.success(option.thanks);
+        setSent(option.thanks);
         setForm({ name: "", email: "", phone: "", type, subject: "", message: "" });
       } else {
         toast.error(data.message || "Submission failed. Please try again.");
@@ -93,9 +110,16 @@ export default function EnquiryForm({ type = "general", sourcePage = "", heading
           <textarea className="tac-input min-h-[120px] resize-y" value={form.message} onChange={set("message")} placeholder="Tell us about your requirement…" data-testid={`${testid}-message`} />
         </div>
       </div>
-      <button type="submit" disabled={loading} className="btn-amber mt-6 w-full sm:w-auto crosshair disabled:opacity-60" data-testid={`${testid}-submit`}>
-        {loading ? "Sending…" : "Submit Enquiry"} <Send className="w-4 h-4" />
+      <button type="submit" disabled={loading || !!sent} aria-live="polite" className={`btn-amber mt-6 w-full sm:w-auto crosshair ${sent ? "" : "disabled:opacity-60"}`} data-testid={`${testid}-submit`}>
+        {sent ? (
+          <>Thank you! We'll be in touch soon <CheckCircle2 className="w-4 h-4" /></>
+        ) : (
+          <>{loading ? "Sending…" : "Submit Enquiry"} <Send className="w-4 h-4" /></>
+        )}
       </button>
+      {sent && (
+        <p className="text-white/70 text-sm mt-4" role="status" data-testid={`${testid}-thanks`}>{sent}</p>
+      )}
     </form>
   );
 }

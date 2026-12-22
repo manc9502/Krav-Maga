@@ -18,7 +18,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b ${scrolled || open ? "bg-[#0A0A0A]/95 border-white/10" : "bg-transparent border-transparent"}`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 border-b ${scrolled || open ? "bg-[#0A0A0A]/95 border-white/10 accent-bottom-on" : "bg-transparent border-transparent"}`}
       data-testid="navbar"
     >
       <div className="max-w-[1400px] mx-auto px-5 md:px-8 flex items-center justify-between h-16 md:h-20">
@@ -34,7 +34,7 @@ export default function Navbar() {
               end={n.to === "/"}
               data-testid={`nav-${n.label.toLowerCase().replace(/\s+/g, "-")}`}
               className={({ isActive }) =>
-                `text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors ${isActive ? "text-[#FFC107]" : "text-white/70 hover:text-white"}`
+                `text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors ${isActive ? "text-[#FFC107] nav-active" : "text-white/70 hover:text-white"}`
               }
             >
               {n.label}
@@ -62,7 +62,7 @@ export default function Navbar() {
                 to={n.to}
                 end={n.to === "/"}
                 className={({ isActive }) =>
-                  `py-3 text-lg font-display tracking-wide border-b border-white/5 ${isActive ? "text-[#FFC107]" : "text-white/80"}`
+                  `py-3 text-lg font-display tracking-wide border-b border-white/5 ${isActive ? "text-[#FFC107] nav-active" : "text-white/80"}`
                 }
               >
                 {n.label}

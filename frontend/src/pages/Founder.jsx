@@ -21,7 +21,7 @@ export default function Founder() {
           <div className="relative lg:h-full">
             <img src={IMAGES.train4} alt="Anjan Gogoi briefing recruits at a training session" loading="lazy" decoding="async" className="w-full object-cover object-center img-grade border border-white/10 aspect-[4/5] lg:aspect-auto lg:h-full" />
             {/* Name label sits inside the photo, away from the "Train With Anjan" button. */}
-            <div className="absolute bottom-0 left-0 bg-[#FFC107] text-black px-4 py-2 md:px-5 md:py-3 flex items-baseline gap-2" data-testid="founder-tag">
+            <div className="absolute bottom-0 left-0 detail-bg detail-on px-4 py-2 md:px-5 md:py-3 flex items-baseline gap-2" data-testid="founder-tag">
               <span className="font-display text-xl md:text-2xl leading-none">Anjan Gogoi</span>
               <span className="text-[11px] md:text-xs font-bold uppercase tracking-[0.2em]">· Founder</span>
             </div>
@@ -50,12 +50,12 @@ export default function Founder() {
       <section className="py-20 md:py-24 bg-[#101010] border-y border-white/10" data-testid="personal-note">
         <div className="max-w-[1000px] mx-auto px-5 md:px-8">
           <div className="overline mb-6">A Personal Note</div>
-          <blockquote className="text-lg md:text-xl leading-relaxed text-white/80 border-l-2 border-[#FFC107] pl-6 md:pl-8">
+          <blockquote className="text-lg md:text-xl leading-relaxed text-white/80 border-l-2 detail-border pl-6 md:pl-8">
             "Effective personal protection begins with awareness. Recognizing what is happening around you, identifying danger early and knowing when to disengage can prevent a confrontation before it ever begins. But not every situation can be avoided — and when escape is no longer an option, the right self-defence and combat skills make a critical difference.
             <span className="block mt-5">Through Krav Maga Assam, my aim is to make practical and realistic self-defence and combat training accessible to more people. I believe in developing more than physical ability — building mental toughness, discipline, confidence and the ability to remain composed under pressure. Whether through Krav Maga classes, specialised workshops or personal safety programmes, I want people to develop the awareness, mindset and practical skills to face challenging situations with greater confidence and preparedness."</span>
           </blockquote>
           <div className="mt-8 flex items-center gap-4">
-            <div className="w-10 h-px bg-[#FFC107]" />
+            <div className="w-10 h-px detail-bg" />
             <span className="font-display text-xl">Anjan Gogoi</span>
             <span className="overline text-white/50">Founder</span>
           </div>

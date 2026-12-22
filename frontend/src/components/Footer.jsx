@@ -4,7 +4,7 @@ import { NAV } from "../lib/data";
 
 export default function Footer() {
   return (
-    <footer className="bg-[#0A0A0A] border-t border-white/10 pt-16 pb-8" data-testid="footer">
+    <footer className="bg-[#0A0A0A] border-t border-white/10 accent-top pt-16 pb-8" data-testid="footer">
       <div className="max-w-[1400px] mx-auto px-5 md:px-8">
         <div className="grid md:grid-cols-4 gap-10">
           <div className="md:col-span-1">

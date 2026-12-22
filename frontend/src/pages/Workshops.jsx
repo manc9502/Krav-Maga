@@ -156,7 +156,15 @@ export default function Workshops() {
             />
           </Reveal>
           <Reveal delay={0.12}>
-            <EnquiryForm type="corporate" lockType heading="Request Workshop" subheading="Corporate & group workshop enquiry" testid="workshop-enquiry" sourcePage="workshops" />
+            {/* Follows the selected tab, so combat enquiries are labelled as such in the email. */}
+            <EnquiryForm
+              type={tab}
+              lockType
+              heading="Request Workshop"
+              subheading={tab === "corporate" ? "Corporate & group workshop enquiry" : "Combat & self-defence workshop enquiry"}
+              testid="workshop-enquiry"
+              sourcePage="workshops"
+            />
           </Reveal>
         </div>
       </section>
