@@ -62,6 +62,24 @@ function TopicList({ title, topics }) {
   );
 }
 
+// The top of each workshop tab: its photo on the left and its introduction on the right (stacked on mobile).
+function TabIntro({ tab, children }) {
+  const corporate = tab === "corporate";
+  return (
+    <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center mb-12">
+      <img
+        src={corporate ? IMAGES.workshopCorporate : IMAGES.workshopCombat}
+        alt={corporate ? "Corporate safety awareness workshop" : "Anjan Gogoi demonstrating a choke defence at a self-defence workshop"}
+        loading="lazy"
+        decoding="async"
+        className={`lg:col-span-5 w-full h-60 sm:h-72 lg:h-80 object-cover img-grade border border-white/10 ${corporate ? "object-center" : "object-[center_35%]"}`}
+        data-testid="workshop-type-image"
+      />
+      <p className="lg:col-span-7 text-white/60 text-base md:text-lg leading-relaxed">{children}</p>
+    </div>
+  );
+}
+
 function CardGrid({ items, testid }) {
   return (
     <div className="grid md:grid-cols-3 gap-4" data-testid={testid}>
@@ -101,13 +119,13 @@ export default function Workshops() {
 
         {tab === "corporate" ? (
           <div>
-            <p className="text-white/60 max-w-3xl mb-10">Our Corporate Workshops are designed as executive awareness programmes — not physical self-defence sessions. The experience is delivered through professional presentations, real-world case studies, behavioural analysis, interactive discussions and scenario-based learning. Prepare your mind. Strengthen your skills. Build your confidence.</p>
+            <TabIntro tab="corporate">Our Corporate Workshops are designed as executive awareness programmes — not physical self-defence sessions. The experience is delivered through professional presentations, real-world case studies, behavioural analysis, interactive discussions and scenario-based learning. Prepare your mind. Strengthen your skills. Build your confidence.</TabIntro>
             <CardGrid items={CORPORATE} testid="corporate-cards" />
             <TopicList title="Workshop Topics — customizable to your organization" topics={CORPORATE_TOPICS} />
           </div>
         ) : (
           <div>
-            <p className="text-white/60 max-w-3xl mb-10">Intensive, topic-focused sessions for individuals, groups and organizations — combining professional instruction, practical demonstrations and hands-on training in skills that are simple, effective and immediately applicable.</p>
+            <TabIntro tab="combat">Intensive, topic-focused sessions for individuals, groups and organizations — combining professional instruction, practical demonstrations and hands-on training in skills that are simple, effective and immediately applicable.</TabIntro>
             <CardGrid items={COMBAT} testid="combat-cards" />
             <TopicList title="Workshop Topics — tailored by audience, duration & objectives" topics={COMBAT_TOPICS} />
           </div>
@@ -139,21 +157,12 @@ export default function Workshops() {
       </section>
 
       <section className="py-16 md:py-24 border-b border-white/10">
-        <div className="max-w-[1400px] mx-auto px-5 md:px-8 grid lg:grid-cols-2 gap-12 items-start">
-          <Reveal>
+        {/* One centred column: the heading and intro, then the form below. */}
+        <div className="max-w-[760px] mx-auto px-5 md:px-8">
+          <Reveal className="text-center mb-10">
             <div className="overline mb-3">Request a Program</div>
             <h2 className="font-display text-5xl lg:text-6xl leading-[0.92]">Bring 360° Secure to Your Team</h2>
-            <p className="text-white/60 mt-5">Tell us about your organisation and goals. We'll design a workshop tailored to your people and risk profile.</p>
-            {/* Follows the selected workshop type above. */}
-            <img
-              key={tab}
-              src={tab === "corporate" ? IMAGES.workshopCorporate : IMAGES.workshopCombat}
-              alt={tab === "corporate" ? "Corporate safety awareness workshop" : "Anjan Gogoi demonstrating a choke defence at a self-defence workshop"}
-              loading="lazy"
-              decoding="async"
-              className={`w-full h-64 object-cover img-grade border border-white/10 mt-8 ${tab === "corporate" ? "object-center" : "object-[center_35%]"}`}
-              data-testid="workshop-type-image"
-            />
+            <p className="text-white/60 mt-5 max-w-xl mx-auto">Tell us about your organisation and goals. We'll design a workshop tailored to your people and risk profile.</p>
           </Reveal>
           <Reveal delay={0.12}>
             {/* Follows the selected tab, so combat enquiries are labelled as such in the email. */}
