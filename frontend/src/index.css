@@ -49,15 +49,13 @@ html.accent-red { --detail: var(--brand-red); --detail-ink: #fff; }
 html.accent-red :focus-visible { outline: 2px solid var(--detail); outline-offset: 2px; }
 html.accent-red .nav-active {
   text-decoration: underline;
-  text-decoration-color: var(--detail);
+  text-decoration-color: var(--amber); /* kept yellow at the user's request */
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;
 }
-html.accent-red .group:hover .icon-hover { color: var(--detail); }
 /* Thin logo-red framing: top of the footer, and under the menu bar once the page is scrolled. */
 html.accent-red .accent-top { border-top: 2px solid var(--detail); }
 html.accent-red .accent-bottom-on { border-bottom-color: var(--detail); }
-.icon-hover { transition: color .25s ease; }
 
 .font-display { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.01em; }
 
@@ -68,7 +66,7 @@ html.accent-red .accent-bottom-on { border-bottom-color: var(--detail); }
   letter-spacing: 0.28em;
   font-size: 0.72rem;
   color: var(--amber);
-  text-decoration-color: var(--detail);
+  text-decoration-color: var(--amber); /* the line on section labels stays yellow */
 }
 
 /* Grain / noise overlay */

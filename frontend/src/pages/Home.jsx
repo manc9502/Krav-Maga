@@ -114,7 +114,7 @@ export default function Home() {
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent" />
                 <div className="relative h-full p-6 flex flex-col justify-end">
-                  <s.icon className="w-7 h-7 text-[#FFC107] icon-hover mb-3" strokeWidth={1.8} />
+                  <s.icon className="w-7 h-7 text-[#FFC107] mb-3" strokeWidth={1.8} />
                   <h3 className="font-display text-3xl leading-none">{s.title}</h3>
                   <p className="text-white/60 text-sm mt-2 max-w-xs">{s.desc}</p>
                   <span className="text-[#FFC107] text-sm font-semibold uppercase tracking-wider mt-3 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">Learn more <ChevronRight className="w-4 h-4" /></span>
